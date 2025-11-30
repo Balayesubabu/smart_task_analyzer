@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Task Analyzer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Task Analyzer</h1>
+  <div class="card">
+    <label>Strategy
+      <select id="strategy">
+        <option value="smart_balance">Smart Balance</option>
+        <option value="fastest_wins">Fastest Wins</option>
+        <option value="high_impact">High Impact</option>
+        <option value="deadline_driven">Deadline Driven</option>
+      </select>
+    </label>
+    <form id="task-form">
+      <input id="title" placeholder="Title" required />
+      <input id="due_date" type="date" />
+      <input id="estimated_hours" type="number" min="0" placeholder="Estimated hours" />
+      <input id="importance" type="number" min="1" max="10" placeholder="Importance (1-10)" />
+      <input id="dependencies" placeholder="Dependencies (comma-separated ids)" />
+      <button id="add-task" type="button">Add Task</button>
+    </form>
+    <textarea id="bulk" placeholder='Or paste JSON array of tasks here'></textarea>
+    <div class="actions">
+      <button id="analyze">Analyze Tasks</button>
+      <button id="clear">Clear</button>
+    </div>
+  </div>
+
+  <div id="tasks-list" class="card">
+    <h2>Results</h2>
+    <div id="results"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
